@@ -1,6 +1,7 @@
 
 
-UNALIGNED_FILE = "Input_Data/{sample}_query.faa"
+UNALIGNED_FILE = "Input_Data/Unaligned_Files/{sample}.faa"
+REFERENCE_FILE = "Input_Data/Reference_Files/{sample}.faa"
 
 SAMPLES, = glob_wildcards(UNALIGNED_FILE)
 
@@ -11,7 +12,8 @@ wildcard_constraints:
 
 rule all:
     input:
-        "AlignmentScores.tsv"
+        "AlignmentScores.tsv",
+        "BenchmarkSummary.tsv"
 
 rule clean:
     shell:
@@ -60,7 +62,7 @@ rule run_MAAFT_alignments:
 rule score_alignment:
     input:
         aln = "output_data/{sample}_{aligner}.fa",
-        ref = "Input_Data/{sample}_reference.faa"
+        ref = REFERENCE_FILE
     output:
         "scores/{sample}_{aligner}.tsv"
     shell:
@@ -80,3 +82,21 @@ rule collect_scores:
         echo -e "BAliBASE_id\taligner\tsop\tcs" > {output}
         cat {input} >> {output}
         """
+
+rule collect_benchmarks:
+    input:
+        expand("output_data/{sample}_{aligner}.fa", sample=SAMPLES, aligner=ALIGNERS)
+    output:
+        "BenchmarkSummary.tsv"
+    run:
+        already_Written = False
+        with open(output[0], "w") as out:
+            for s in SAMPLES:
+                for a in ALIGNERS:
+                    with open(f"benchmarks/{s}_{a}.tsv") as f:
+                        header = f.readline()
+                        if not already_Written:
+                            out.write("BAliBASE_id\taligner\t" + header)
+                            already_Written = True
+                        for line in f:
+                            out.write(f"{s}\t{a}\t{line}")
