@@ -1,0 +1,25 @@
+Type of Alignment	Aligner	Time(seconds)	Memory (megabytes)
+<20 percent identity	clustalOmega	0.211	15.73
+<20 percent identity	muscle	0.396	25.364
+<20 percent identity	maaft	0.304	50.954
+<20 percent identity	Kalign	0.008	2.231
+>20 percent identity	clustalOmega	0.403	25.807
+>20 percent identity	muscle	0.733	50.688
+>20 percent identity	maaft	0.377	60.117
+>20 percent identity	Kalign	0.02	2.343
+Highly Diverged Orphan Seq.	clustalOmega	0.779	28.969
+Highly Diverged Orphan Seq.	muscle	2.134	55.092
+Highly Diverged Orphan Seq.	maaft	0.418	82.103
+Highly Diverged Orphan Seq.	Kalign	0.037	2.504
+Subgroups with <20 percent	clustalOmega	0.589	27.356
+Subgroups with <20 percent	muscle	2.317	54.353
+Subgroups with <20 percent	maaft	0.368	78.787
+Subgroups with <20 percent	Kalign	0.034	2.539
+Sequences with N-C terminal extensions	clustalOmega	1.048	87.536
+Sequences with N-C terminal extensions	muscle	2.791	125.998
+Sequences with N-C terminal extensions	maaft	0.567	79.556
+Sequences with N-C terminal extensions	Kalign	0.067	2.921
+Internal Insertions	clustalOmega	1.083	53.191
+Internal Insertions	muscle	2.579	91.461
+Internal Insertions	maaft	0.537	93.851
+Internal Insertions	Kalign	0.056	2.657
