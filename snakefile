@@ -6,7 +6,7 @@ REFERENCE_FILE = "Input_Data/Reference_Files/{sample}.faa"
 SAMPLES, = glob_wildcards(UNALIGNED_FILE)
 
 ALIGNERS = ["omega", "muscle", "kalign", "mafft"]
-
+THREADS = 4
 wildcard_constraints:
     aligner = "omega|muscle|kalign|mafft"
 
@@ -17,36 +17,42 @@ rule all:
 
 rule clean:
     shell:
-        "rm -rf output_data/ benchmarks/ scores/ AlignmentScores.tsv"
+        "rm -rf output_data/ scores/ logs/ AlignmentScores.tsv BenchmarkSummary.tsv"
 
 rule run_omega_alignments:
     input:
         UNALIGNED_FILE
     output:
         "output_data/{sample}_omega.fa"
-    benchmark:
-        "benchmarks/{sample}_omega.tsv"
+    log:
+        time="logs/time/{sample}_omega.log"
+    threads:THREADS
     shell:
-        "clustalo -i {input} -o {output}"
+        "/usr/bin/time -v -o {log.time} "
+        "clustalo -i {input} -o {output} --threads {threads}"
 
 rule run_muscle_alignments:
     input:
         UNALIGNED_FILE
     output:
         "output_data/{sample}_muscle.fa"
-    benchmark:
-        "benchmarks/{sample}_muscle.tsv"
+    log:
+        time = "logs/time/{sample}_muscle.log"
+    threads: THREADS
     shell:
-        "muscle -align {input} -output {output}"
+        "/usr/bin/time -v -o {log.time} "
+        "muscle -align {input} -output {output} -threads {threads}"
 
 rule run_kalign_alignments:
     input:
         UNALIGNED_FILE
     output:
         "output_data/{sample}_kalign.fa"
-    benchmark:
-        "benchmarks/{sample}_kalign.tsv"
+    log:
+        time="logs/time/{sample}_kalign.log"
+    threads: THREADS
     shell:
+        "/usr/bin/time -v -o {log.time} "
         "kalign -i {input} -o {output}"
 
 rule run_MAAFT_alignments:
@@ -54,10 +60,12 @@ rule run_MAAFT_alignments:
         UNALIGNED_FILE
     output:
         "output_data/{sample}_mafft.fa"
-    benchmark:
-        "benchmarks/{sample}_mafft.tsv"
+    threads: THREADS
+    log:
+        time="logs/time/{sample}_mafft.log"
     shell:
-        "mafft {input} > {output}"
+        "/usr/bin/time -v -o {log.time} "
+        "mafft --thread {threads} {input} > {output}"
 
 rule score_alignment:
     input:
@@ -85,18 +93,28 @@ rule collect_scores:
 
 rule collect_benchmarks:
     input:
-        expand("output_data/{sample}_{aligner}.fa", sample=SAMPLES, aligner=ALIGNERS)
+        expand("logs/time/{sample}_{aligner}.log", sample=SAMPLES, aligner=ALIGNERS)
     output:
         "BenchmarkSummary.tsv"
     run:
-        already_Written = False
+        def to_Seconds(s):
+            seconds = 0.0
+            for item in s.split(":"):
+                seconds = seconds * 60 + float(item)
+            return seconds
+
         with open(output[0], "w") as out:
-            for s in SAMPLES:
-                for a in ALIGNERS:
-                    with open(f"benchmarks/{s}_{a}.tsv") as f:
-                        header = f.readline()
-                        if not already_Written:
-                            out.write("BAliBASE_id\taligner\t" + header)
-                            already_Written = True
-                        for line in f:
-                            out.write(f"{s}\t{a}\t{line}")
+            out.write("BAliBASE_id\taligner\ttime_in_seconds\tmemory\n")
+            for sample in SAMPLES:
+                for aligner in ALIGNERS:
+                    stats = {}
+                    with open(f"logs/time/{sample}_{aligner}.log") as t:
+                        for line in t:
+                            if ": " in line:
+                                label, value = line.strip().rsplit(": ", 1)
+                                stats[label] = value
+
+                    time = to_Seconds(stats["Elapsed (wall clock) time (h:mm:ss or m:ss)"])
+                    memory = int(stats["Maximum resident set size (kbytes)"]) / 1024
+
+                    out.write(f"{sample}\t{aligner}\t{time:.2f}\t{memory:.2f}\n")
