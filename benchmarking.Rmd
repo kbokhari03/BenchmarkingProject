@@ -13,6 +13,7 @@ knitr::opts_chunk$set(echo = TRUE)
 library(readr)
 library(ggplot2)
 library(viridis)
+library(dplyr)
 ```
 
 ## Data Formatting
@@ -38,6 +39,32 @@ Need to add a column to distinguish different categories:
 #r40
 #r50
 #other
+```
+
+Let's look at the data:
+```{r}
+benchmarking %>%
+  group_by(aligner) %>%
+  summarise(
+    mean_time = mean(time_in_seconds),
+    median_time = median(time_in_seconds),
+    sd_time = sd(time_in_seconds),
+    mean_memory = mean(memory),
+    median_memory = median(memory),
+    sd_memory = sd(memory)
+    )
+```
+```{r}
+benchmarking %>%
+  group_by(aligner) %>%
+  summarise(
+    mean_sop = mean(sop),
+    median_sop = median(sop),
+    sd_sop = sd(sop),
+    mean_cs = mean(cs),
+    median_cs = median(cs),
+    sd_cs = sd(cs)
+  )
 ```
 
 ## Graphing
