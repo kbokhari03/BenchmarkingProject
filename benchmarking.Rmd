@@ -43,19 +43,21 @@ Need to add a column to distinguish different categories:
 ## Graphing
 
 ```{r}
-sop <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=sop)) + geom_boxplot()
+sop <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=sop)) + geom_boxplot() + ylab("Sum of Pairs") + xlab("Alignment Tool")
 sop
 ```
 ```{r}
-cs <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=cs)) + geom_boxplot()
+cs <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=cs)) + geom_boxplot() + ylab("Column Score") + xlab("Alignment Tool")
 cs
 ```
 ```{r}
 time <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=time_in_seconds)) + geom_boxplot()
 time
+#these might be better left as tables
 ```
 
 ```{r}
 memory <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=memory)) + geom_boxplot()
 memory
+#these might be better left as tables
 ```
