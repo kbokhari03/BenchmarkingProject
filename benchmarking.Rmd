@@ -1,0 +1,61 @@
+---
+title: "benchmarking"
+author: "T Goldberg"
+date: "2026-12-05"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+library(readr)
+library(ggplot2)
+library(viridis)
+```
+
+## Data Formatting
+
+Reading in the data:
+
+```{r}
+alignments <- read_tsv('AlignmentScores.tsv')
+bench_sum <- read_tsv('BenchmarkSummary.tsv')
+```
+
+Merge by shared columns to combine time, space, and accuracy benchmarks into one data frame:
+```{r}
+benchmarking <- merge.data.frame(alignments, bench_sum, by = c("BAliBASE_id","aligner"))
+```
+
+Need to add a column to distinguish different categories:
+```{r}
+#r11 = rep("r11",160)
+#r12 = rep("r12", 176)
+#r20 = rep("r20", )
+#r30
+#r40
+#r50
+#other
+```
+
+## Graphing
+
+```{r}
+sop <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=sop)) + geom_boxplot()
+sop
+```
+```{r}
+cs <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=cs)) + geom_boxplot()
+cs
+```
+```{r}
+time <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=time_in_seconds)) + geom_boxplot()
+time
+```
+
+```{r}
+memory <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=memory)) + geom_boxplot()
+memory
+```
