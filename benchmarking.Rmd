@@ -23,6 +23,7 @@ Reading in the data:
 ```{r}
 alignments <- read_tsv('AlignmentScores.tsv')
 bench_sum <- read_tsv('BenchmarkSummary.tsv')
+names <- read_tsv('ScenarioScores.tsv')
 ```
 
 Merge by shared columns to combine time, space, and accuracy benchmarks into one data frame:
@@ -30,15 +31,16 @@ Merge by shared columns to combine time, space, and accuracy benchmarks into one
 benchmarking <- merge.data.frame(alignments, bench_sum, by = c("BAliBASE_id","aligner"))
 ```
 
-Need to add a column to distinguish different categories:
+And need to add the column to distinguish different categories:
 ```{r}
-#r11 = rep("r11",160)
-#r12 = rep("r12", 176)
-#r20 = rep("r20", )
-#r30
-#r40
-#r50
-#other
+benchmarking <- merge.data.frame(benchmarking, names, by.x = c("BAliBASE_id","aligner"), by.y = c("ID","Aligner"))
+```
+
+Let's split by category:
+```{r}
+very_divergent <- filter(benchmarking, category = "very divergent sequences (<20 percent identity)")
+medium_divergent <- filter(benchmarking, category = "medium to divergent sequnces (20-40 percent identity)")
+
 ```
 
 Let's look at the data:
@@ -70,11 +72,11 @@ benchmarking %>%
 ## Graphing
 
 ```{r}
-sop <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=sop)) + geom_boxplot() + ylab("Sum of Pairs") + xlab("Alignment Tool")
+sop <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=sop, colour = Category)) + geom_boxplot(outlier.shape = NA) + ylab("Sum of Pairs") + xlab("Alignment Tool")
 sop
 ```
 ```{r}
-cs <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=cs)) + geom_boxplot() + ylab("Column Score") + xlab("Alignment Tool")
+cs <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=cs, colour = Category)) + geom_boxplot(outlier.shape = NA) + ylab("Column Score") + xlab("Alignment Tool")
 cs
 ```
 ```{r}
