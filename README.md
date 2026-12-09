@@ -40,6 +40,11 @@ To install Muscle, run the following shell command in your terminal:
 ```bash
 conda install -c bioconda muscle=5.1
 ```
+Phykit:
+To install phykit, type in your bash shell:
+```bash
+conda install bioconda::phykit
+```
 
 MAAFT:
 To install MAAFT, run the following shell command in your terminal:
@@ -100,6 +105,12 @@ To run Kalign, type in your bash shell:
 kalign -i input.fasta -o output.fasta
 ```
 The -i refers to the input file, the -o refers to your output file.
+
+Phykit:
+To install phykit, type in your bash shell:
+```bash
+conda install bioconda::phykit
+```
 
 Snakefile:
 Our snakemake file will call all the MSAs on our balibase unaligned fasta file and output a text file with benchmarking stats for each alignment it performs. NOTE: Snakemake file is still a work in progress and is not completed as of yet. 
