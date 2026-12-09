@@ -107,9 +107,14 @@ kalign -i input.fasta -o output.fasta
 The -i refers to the input file, the -o refers to your output file.
 
 Phykit:
-To install phykit, type in your bash shell:
+To run phykit, you will need the reference alignemnt and your alignment that you would want to score. This is the bash command to score a group of alignments compared to a reference alignment.
 ```bash
-conda install bioconda::phykit
+printf "alignment\tsop\tcs\n"
+for alignment in BBA0001_query.*pair.faa; do
+    sop=$(phykit sum_of_pairs_score "$alignment" -r BBA0001_reference.faa)
+    cs=$(phykit column_score "$alignment" -r BBA0001_reference.faa)
+    printf "%s\t%s\t%s\n" "$alignment" "$sop" "$cs"
+done
 ```
 
 Snakefile:
