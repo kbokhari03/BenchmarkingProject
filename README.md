@@ -107,7 +107,7 @@ kalign -i input.fasta -o output.fasta
 The -i refers to the input file, the -o refers to your output file.
 
 Phykit:
-To run phykit, you will need the reference alignemnt and your alignment that you would want to score. This is the bash command to score a group of alignments compared to a reference alignment.
+To run phykit, you will need the reference alignment and your alignment that you would want to score. This is the bash command to score a group of alignments compared to a reference alignment.
 ```bash
 printf "alignment\tsop\tcs\n"
 for alignment in BBA0001_query.*pair.faa; do
@@ -118,9 +118,15 @@ done
 ```
 
 Snakefile:
-Our snakemake file will call all the MSAs on our balibase unaligned fasta file and output a text file with benchmarking stats for each alignment it performs. NOTE: Snakemake file is still a work in progress and is not completed as of yet. 
+Our snakemake file will call all the MSAs on our balibase unaligned fasta file and output a text file with benchmarking stats for each alignment it performs. 
 
-To run our snakemake file on any input data you would like to test, move the files into our input file folder, and then enter the following bash commmand:
+To run our snakemake file on any input data you would like to test, make a folder that says Input_Data, with two folders inside it, named Reference_Files and Unaligned_Files; place the unaligned files in the Unaligned files, and the reference files in the Reference_Files folder. Make sure the reference and unaligned files have the same file name, (Sample name).faa; otherwise it won't work. We recommend running the snakemake file with four cores, with the following command. 
 ```bash
-snakemake --cores
+snakemake --cores 4
+```
+Once the command is done, you will have a folder named output_data, which contains the alignment name and a suffix pertaining to the aligner used. You will also have two tab separated value files, one named BenchmarkSummary.tsv, and AlignmentScores.tsv. The AlignmentScores.tsv files will give you the alignment score (Sum of pairs score and Column Score) for each alignment file. The BenchmarkSummary.tsv files will contain the memory used and speed done for each alignment file. 
+
+To delete all output files, you can use snakemake's clean rule. Enter the following command in the bash shell. 
+```bash
+snakemake --cores 4 clean
 ```
