@@ -22,8 +22,8 @@ outfile = arguments.output
 with open(infile, "r") as handle:
     fileContent = [line.strip() for line in handle]
 
-idList = []
 
+#initialize lists for each category
 
 
 RV11omegaList = []
@@ -56,7 +56,7 @@ RV50kalignList = []
 RV50muscleList = []
 RV50maaftList = []
 
-
+#generate IDs for each catergory
 RV11ListIDs = ["BALBS" + "0" + str(element) for element in range(2,40)]
 RV12ListIDs = ["BALBS" + "0" + str(element) for element in range(40,84)]
 RV20ListIDs = ["BALBS" + "0" + str(element) for element in range(84,100)]
@@ -66,6 +66,7 @@ RV30ListIDs = ["BALBS" + str(element) for element in range(125,155)]
 RV40ListIDs = ["BALBS" + str(element) for element in range(155,204)]
 RV50ListIDs = ["BALBS" + str(element) for element in range(204,220)]
 
+#grab aligner and ID and sort into correct list
 for line in fileContent:
     IDname = line.rstrip("\n").split("\t")[0]
     aligner = line.rstrip("\n").split("\t")[1]
@@ -120,37 +121,23 @@ for line in fileContent:
 
 
 
-def averageSeconds(list):
-    score = 0.0
-    for line in list:
-        element = line.rstrip("\n").split("\t")[2]
-        score += float(element)
-    average = score/len(list)
-    return average
 
-
-def averageMemory(list):
-    memory = 0.0
-    for line in list:
-        element = line.rstrip("\n").split("\t")[3]
-        memory += float(element)
-    average = memory/len(list)
-    return average
-
+#Function to get average time and memory
 def averageTimeMem(list):
-    timeList = []
-    memList = []
-    for line in list:
+    timeList = [] #create empty list for time
+    memList = [] #create empty list for memory
+    for line in list: #grab all corresponding values and add to lists
         mem = float(line.rstrip("\n").split("\t")[3])
         time = float(line.rstrip("\n").split("\t")[2])
         memList.append(mem)
         timeList.append(time)
+    #use stat mean to get averages, return them
     return str(round(statistics.mean(timeList),3)) + "\t" + str(round(statistics.mean(memList),3))
 
 
 
 
-
+#run functions on each catergory
 averageRV11OmegaMemTime = averageTimeMem(RV11omegaList)
 averageRV11MuscleMemTime = averageTimeMem(RV11muscleList)
 averageRV11MaaftMemTime = averageTimeMem(RV11maaftList)
@@ -181,6 +168,7 @@ averageRV50MuscleMemTime = averageTimeMem(RV50muscleList)
 averageRV50MaaftMemTime = averageTimeMem(RV50maaftList)
 averageRV50KalignMemTime = averageTimeMem(RV50kalignList)
 
+#write output file
 with open(outfile, "w") as f:
     f.write("Type of Alignment" + "\t" + "Aligner" + "\t" + "Time(seconds)" + "\t" + "Memory (megabytes)" + "\n")
     f.write( "<20 percent identity" + "\t" + "clustalOmega" +"\t" + str(averageRV11OmegaMemTime) + "\n")
