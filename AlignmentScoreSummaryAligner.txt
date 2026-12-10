@@ -1,0 +1,25 @@
+Type of Alignment	Aligner	Sum Of Pairs Score	Column Score
+<20 percent identity	clustalOmega	0.217	0.163
+<20 percent identity	muscle	0.176	0.061
+<20 percent identity	maaft	0.163	0.135
+<20 percent identity	Kalign	0.225	0.161
+>20 percent identity	clustalOmega	0.342	0.436
+>20 percent identity	muscle	0.338	0.059
+>20 percent identity	maaft	0.233	0.393
+>20 percent identity	Kalign	0.248	0.404
+Highly Diverged Orphan Seq.	clustalOmega	0.342	0.225
+Highly Diverged Orphan Seq.	muscle	0.286	0.022
+Highly Diverged Orphan Seq.	maaft	0.276	0.204
+Highly Diverged Orphan Seq.	Kalign	0.294	0.205
+Subgroups with <20 percent	clustalOmega	0.385	0.138
+Subgroups with <20 percent	muscle	0.333	0.017
+Subgroups with <20 percent	maaft	0.325	0.118
+Subgroups with <20 percent	Kalign	0.354	0.12
+Sequences with N-C terminal extensions	clustalOmega	0.465	0.138
+Sequences with N-C terminal extensions	muscle	0.377	0.021
+Sequences with N-C terminal extensions	maaft	0.372	0.119
+Sequences with N-C terminal extensions	Kalign	0.439	0.126
+Internal Insertions	clustalOmega	0.342	0.236
+Internal Insertions	muscle	0.3	0.023
+Internal Insertions	maaft	0.292	0.213
+Internal Insertions	Kalign	0.329	0.205

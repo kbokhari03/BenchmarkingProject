@@ -1,0 +1,31 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 40
+Rules claiming more threads will be scaled down.
+Job stats:
+job                     count
+--------------------  -------
+all                         1
+run_omega_alignments        1
+total                       2
+
+Select jobs to execute...
+
+[Tue Oct 20 19:02:13 2026]
+rule run_omega_alignments:
+    input: Input_Data/Example.fasta
+    output: output_data/Example.fa
+    jobid: 1
+    benchmark: benchmarks/Example.tsv
+    reason: Missing output files: output_data/Example.fa
+    wildcards: sample=Example
+    resources: tmpdir=/tmp
+
+Benchmark: unable to collect cpu and memory benchmark statistics
+Waiting at most 5 seconds for missing files.
+MissingOutputException in rule run_omega_alignments in file /home/kbokhari/AdvBioinfo/BenchmarkingProject/snakefile, line 8:
+Job 1  completed successfully, but some output files are missing. Missing files after 5 seconds. This might be due to filesystem latency. If that is the case, consider to increase the wait time with --latency-wait:
+output_data/Example.fa
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2026-10-20T190212.495519.snakemake.log
