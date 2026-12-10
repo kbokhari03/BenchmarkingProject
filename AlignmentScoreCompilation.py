@@ -22,10 +22,11 @@ outfile = arguments.output
 with open(infile, "r") as handle:
     fileContent = [line.strip() for line in handle]
 
+#create empty list of IDs
 idList = []
 
 
-
+#initalize lists for each aligner and catergory
 RV11omegaList = []
 RV11kalignList = []
 RV11muscleList = []
@@ -96,6 +97,7 @@ OtherkalignList = []
 OthermuscleList = []
 OthermaaftList = []
 
+#generate IDs for each catergory, using mapping file from website
 RV11ListIDs = ["BALBS" + "0" + str(element) for element in range(10,40)]
 for element in range(2,10):
     RV11ListIDs.append("BALBS" + "00" + str(element))
@@ -138,6 +140,7 @@ RV941ListIDs = ["BALBS643", "BALBS662"]
 
 OtherListIDs = ["BALBS" + str(element) for element in range(673,752)]
 
+#sort ID names and aligners into each list using if/else statements
 for line in fileContent:
     IDname = line.rstrip("\n").split("\t")[0]
     aligner = line.rstrip("\n").split("\t")[1]
@@ -254,7 +257,7 @@ for line in fileContent:
     elif IDname in OtherListIDs and aligner == "muscle":
         OthermuscleList.append(line) 
 
-
+#write outputs to output file using catergoies and IDS for T. to make graphs in R
 with open(outfile,"w") as f:
     f.write("Category\t" + "ID\t" + "Aligner\t" + "Sum of Pair Score\t"+ "Column Score\t" + "\n")
     for item in chain(RV11omegaList,RV11maaftList,RV11muscleList,RV11kalignList):
