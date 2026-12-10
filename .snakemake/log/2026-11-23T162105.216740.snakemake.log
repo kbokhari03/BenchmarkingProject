@@ -1,5 +1,0 @@
-Building DAG of jobs...
-MissingInputException in rule all in file /home/kbokhari/AdvBioinfo/BenchmarkingProject/snakefile, line 4:
-Missing input files for rule all:
-    affected files:
-        output_data/Example.fa

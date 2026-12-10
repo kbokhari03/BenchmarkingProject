@@ -1,7 +1,0 @@
-Building DAG of jobs...
-MissingInputException in rule run_omega_alignments in file /home/kbokhari/AdvBioinfo/BenchmarkingProject/snakefile, line 8:
-Missing input files for rule run_omega_alignments:
-    output: output_data/Example.fa
-    wildcards: sample=Example
-    affected files:
-        input_data/Example.fasta
