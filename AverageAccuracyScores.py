@@ -22,9 +22,11 @@ outfile = arguments.output
 with open(infile, "r") as handle:
     fileContent = [line.strip() for line in handle]
 
-idList = []
 
 
+
+
+#initialize lists for each id and aligner
 
 RV11omegaList = []
 RV11kalignList = []
@@ -56,7 +58,7 @@ RV50kalignList = []
 RV50muscleList = []
 RV50maaftList = []
 
-
+#Add ids to each category
 RV11ListIDs = ["BALBS" + "0" + str(element) for element in range(10,40)]
 for element in range(2,10):
     RV11ListIDs.append("BALBS" + "0" + str(element))
@@ -68,6 +70,7 @@ RV30ListIDs = ["BALBS" + str(element) for element in range(125,155)]
 RV40ListIDs = ["BALBS" + str(element) for element in range(155,204)]
 RV50ListIDs = ["BALBS" + str(element) for element in range(204,220)]
 
+#sort ID and aligner based on input file
 for line in fileContent:
     IDname = line.rstrip("\n").split("\t")[0]
     aligner = line.rstrip("\n").split("\t")[1]
@@ -120,16 +123,19 @@ for line in fileContent:
     elif IDname in RV50ListIDs and aligner == "muscle":
         RV50muscleList.append(line)
 
+#Function to calculate accuracy score average
 def averageColumnScorePSScore(list):
-    columnScoreList = []
-    sumOfPairsList = []
-    for line in list:
-        ColumnScore = float(line.rstrip("\n").split("\t")[3])
-        sumOfPairs = float(line.rstrip("\n").split("\t")[2])
-        columnScoreList.append(ColumnScore)
-        sumOfPairsList.append(sumOfPairs)
+    columnScoreList = [] #initialize empty list
+    sumOfPairsList = [] #initalize empty list
+    for line in list: #iterate through lines
+        ColumnScore = float(line.rstrip("\n").split("\t")[3]) #grab column score
+        sumOfPairs = float(line.rstrip("\n").split("\t")[2]) #grab sum of pairs score
+        columnScoreList.append(ColumnScore) #add to list
+        sumOfPairsList.append(sumOfPairs) #add to list
+    #return averages using mean stat function
     return str(round(statistics.mean(sumOfPairsList),3)) + "\t" + str(round(statistics.mean(columnScoreList),3))
 
+#calculate averages for each catergory and aligner
 averageRV11Omega = averageColumnScorePSScore(RV11omegaList)
 averageRV11Muscle = averageColumnScorePSScore(RV11muscleList)
 averageRV11Maaft = averageColumnScorePSScore(RV11maaftList)
@@ -162,7 +168,7 @@ averageRV50Kalign = averageColumnScorePSScore(RV50kalignList)
 
 
 
-
+#write final scores with  ID and scores and catergory
 with open(outfile, "w") as f:
     f.write("Type of Alignment" + "\t" + "Aligner" + "\t" + "Sum Of Pairs Score" + "\t" + "Column Score" + "\n")
     f.write( "<20 percent identity" + "\t" + "clustalOmega" +"\t" + str(averageRV11Omega) + "\n")
