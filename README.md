@@ -120,7 +120,7 @@ done
 Snakefile:
 Our snakemake file will call all the MSAs on our balibase unaligned fasta file and output a text file with benchmarking stats for each alignment it performs. 
 
-To run our snakemake file on any input data you would like to test, make a folder that says Input_Data, with two folders inside it, named Reference_Files and Unaligned_Files; place the unaligned files in the Unaligned files, and the reference files in the Reference_Files folder. Make sure the reference and unaligned files have the same file name, (Sample name).faa; otherwise it won't work. We recommend running the snakemake file with four cores, with the following command. 
+To run our snakemake file on any input data you would like to test, make a folder that says Input_Data, with two folders inside it, named Reference_Files and Unaligned_Files; place the unaligned files in the Unaligned files, and the reference files in the Reference_Files folder. This repo contains the files that we ran out pipeline on, if you want to add your own files, simply add it to the input and reference folders. Make sure the reference and unaligned files have the same file name, (Sample name).faa; otherwise it won't work. We recommend running the snakemake file with four cores, with the following command. 
 ```bash
 snakemake --cores 4
 ```
