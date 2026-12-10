@@ -1,0 +1,97 @@
+---
+title: "benchmarking"
+author: "T Goldberg"
+date: "2026-12-05"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r}
+#loading packages
+library(readr)
+library(ggplot2)
+library(dplyr)
+```
+
+## Data Formatting
+
+Reading in the data:
+
+```{r}
+#loading files as dataframes
+alignments <- read_tsv('AlignmentScores.tsv')
+bench_sum <- read_tsv('BenchmarkSummary.tsv')
+names <- read_tsv('ScenarioScores.tsv')
+```
+
+Merge by shared columns to combine time, space, and accuracy benchmarks into one data frame:
+```{r}
+benchmarking <- merge.data.frame(alignments, bench_sum, by = c("BAliBASE_id","aligner"))
+```
+
+And need to add the column to distinguish different categories:
+```{r}
+benchmarking <- merge.data.frame(benchmarking, names, by.x = c("BAliBASE_id","aligner"), by.y = c("ID","Aligner"))
+```
+
+Let's split by category:
+```{r}
+very_divergent <- filter(benchmarking, category = "very divergent sequences (<20 percent identity)")
+medium_divergent <- filter(benchmarking, category = "medium to divergent sequnces (20-40 percent identity)")
+
+```
+
+Let's look at the data:
+```{r}
+benchmarking %>%
+  group_by(aligner) %>% #tells code to group by alginment tool
+  summarise(
+    mean_time = mean(time_in_seconds), #tells code what calculations to run on data and what to call them
+    median_time = median(time_in_seconds),
+    sd_time = sd(time_in_seconds),
+    mean_memory = mean(memory),
+    median_memory = median(memory),
+    sd_memory = sd(memory)
+    )
+```
+```{r}
+benchmarking %>%
+  group_by(aligner) %>%
+  summarise(
+    mean_sop = mean(sop),
+    median_sop = median(sop),
+    sd_sop = sd(sop),
+    mean_cs = mean(cs),
+    median_cs = median(cs),
+    sd_cs = sd(cs)
+  )
+```
+
+## Graphing
+
+```{r}
+sop <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=sop, colour = Category)) + geom_boxplot(outlier.shape = NA) + ylab("Sum of Pairs") + xlab("Alignment Tool")
+#graphs boxplot by aligner and groups by category for colours
+sop
+```
+```{r}
+ggsave("sop.png", plot = sop)
+```
+```{r}
+cs <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=cs, colour = Category)) + geom_boxplot(outlier.shape = NA) + ylab("Column Score") + xlab("Alignment Tool")
+cs
+```
+```{r}
+time <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=time_in_seconds)) + geom_boxplot()
+time
+#these might be better left as tables due to outliers
+```
+
+```{r}
+memory <- ggplot(data= benchmarking, mapping = aes(x=aligner, y=memory)) + geom_boxplot()
+memory
+#these might be better left as tables
+```
