@@ -134,4 +134,4 @@ snakemake --cores 4 clean
 ```
 
 Results:
-Our scripts that we used to generate the final figures in our paper is located in the scripts folder. The AlignmentScoreSummaryAlignerV2.tsv and BenchmarkScoresSummaryByAlignment.
+Our scripts that we used to generate the final figures in our paper is located in the scripts folder. After we ran the snakemake pipeline with the raw AlignmentScores.tsv and the BenchmarkSummary.tsv files, we used helper scripts that we coded, in order to organize the results by scenario. These scripts can be found in the scripts folder. The AlignmentScoreSummaryAlignerV2.tsv and BenchmarkScoresSummaryByAlignment.tsv are the final score reports with the scenario added. 
