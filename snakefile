@@ -161,7 +161,7 @@ rule collect_benchmarks:
                                 label, value = line.strip().rsplit(": ", 1)
                                 #tie label to value in dictionary
                                 stats[label] = value
-                    #convert time to second using wall clock command
+                    #convert time to second and use stats key to grab wall clock
                     time = to_Seconds(stats["Elapsed (wall clock) time (h:mm:ss or m:ss)"])
                     #convert memory to megabytes
                     memory = int(stats["Maximum resident set size (kbytes)"]) / 1024
