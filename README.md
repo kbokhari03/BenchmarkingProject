@@ -3,6 +3,8 @@ Repo for benchmarking various different Multiple Sequence Alignment (MSA) progra
 
 Hello! This README will include instruction on installing all the MSA alignment programs and other dependencies necessary for running our project. 
 
+All unaligned and reference alignments were downloaded from this website: https://publish.illinois.edu/msaevaluation/balibase-benchmark-alignment-files/
+
 This project will require the user to download various MSA programs. Instructions to installing the various MSA programs are listed as follows:
 
 Conda and BioConda:
