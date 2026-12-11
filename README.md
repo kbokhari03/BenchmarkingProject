@@ -132,3 +132,6 @@ To delete all output files, you can use snakemake's clean rule. Enter the follow
 ```bash
 snakemake --cores 4 clean
 ```
+
+Results:
+Our scripts that we used to generate the final figures in our paper is located in the scripts folder. The AlignmentScoreSummaryAlignerV2.tsv and BenchmarkScoresSummaryByAlignment.
