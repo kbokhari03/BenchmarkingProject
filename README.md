@@ -139,9 +139,14 @@ Our scripts that we used to generate the final figures in our paper is located i
 ## Links to Tools:
 
 Snakemake: https://snakemake.readthedocs.io/en/stable/
+
 Kalign2 download: https://anaconda.org/channels/bioconda/packages/kalign2/overview
+
 Muscle v5.1 download: https://anaconda.org/channels/bioconda/packages/muscle/overview
+
 Clustal Omega download: https://anaconda.org/channels/bioconda/packages/clustalo/overview
+
 MAAFT download: https://anaconda.org/channels/bioconda/packages/mafft/overview
+
 Phykit download instructions: https://anaconda.org/channels/bioconda/packages/phykit/overview
 
